@@ -1,0 +1,29 @@
+@model LibreriaMVC.Models.Libro
+
+@{
+    ViewData["Title"] = "Detalle de Libro";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="text-muted text-decoration-none">
+        <i class="fa-solid fa-arrow-left me-2"></i> Volver
+    </a>
+    <h1 class="mt-3">@Model.Titulo</h1>
+    <p class="text-muted mb-0">de @Model.Autor</p>
+</div>
+
+<div class="glass-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Editorial</dt>
+        <dd class="col-sm-9">@Model.Editorial</dd>
+
+        <dt class="col-sm-3">Año</dt>
+        <dd class="col-sm-9">@Model.Anio_Publicacion</dd>
+
+        <dt class="col-sm-3">Categoría</dt>
+        <dd class="col-sm-9">@Model.Categoria</dd>
+
+        <dt class="col-sm-3">Stock</dt>
+        <dd class="col-sm-9">@Model.Stock</dd>
+    </dl>
+</div>

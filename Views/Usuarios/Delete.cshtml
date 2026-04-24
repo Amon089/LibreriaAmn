@@ -1,0 +1,38 @@
+@model LibreriaMVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="text-muted text-decoration-none">
+        <i class="fa-solid fa-arrow-left me-2"></i> Cancelar
+    </a>
+    <h1 class="mt-3 text-danger">¿Eliminar Usuario?</h1>
+</div>
+
+<div class="glass-card border-top border-danger border-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h3 class="mb-4">@Model.Nombre</h3>
+            <p class="mb-1 text-muted small">Correo electrónico</p>
+            <p class="mb-3">@Model.Email</p>
+            
+            <p class="mb-1 text-muted small">Dirección</p>
+            <p class="mb-4">@Model.Direccion</p>
+
+            <div class="alert alert-danger bg-danger bg-opacity-10 border-danger text-danger">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                Esta acción no se puede deshacer. Se eliminarán también los registros asociados.
+            </div>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="ID_Usuario" />
+                <button type="submit" class="btn btn-danger px-5">Sí, Eliminar Permanentemente</button>
+            </form>
+        </div>
+        <div class="col-md-4 text-center d-none d-md-block opacity-25">
+            <i class="fa-solid fa-user-slash fa-10x"></i>
+        </div>
+    </div>
+</div>

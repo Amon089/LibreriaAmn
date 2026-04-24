@@ -1,0 +1,44 @@
+@model LibreriaMVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Nuevo Usuario";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="text-muted text-decoration-none">
+        <i class="fa-solid fa-arrow-left me-2"></i> Volver al listado
+    </a>
+    <h1 class="mt-3">Registrar Nuevo Usuario</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label">Nombre Completo</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ej: Juan Pérez" />
+                    <span asp-validation-for="Nombre" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Correo Electrónico</label>
+                    <input asp-for="Email" class="form-control" placeholder="juan@ejemplo.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Direccion" class="form-label">Dirección</label>
+                    <textarea asp-for="Direccion" class="form-control" rows="3" placeholder="Dirección de residencia"></textarea>
+                    <span asp-validation-for="Direccion" class="text-danger small"></span>
+                </div>
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,25 @@
+@model LibreriaMVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalle de Usuario";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="text-muted text-decoration-none">
+        <i class="fa-solid fa-arrow-left me-2"></i> Volver
+    </a>
+    <h1 class="mt-3">@Model.Nombre</h1>
+</div>
+
+<div class="glass-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Dirección</dt>
+        <dd class="col-sm-9">@Model.Direccion</dd>
+
+        <dt class="col-sm-3">Fecha de registro</dt>
+        <dd class="col-sm-9">@Model.Fecha_Registro.ToString("dd/MM/yyyy")</dd>
+    </dl>
+</div>

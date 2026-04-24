@@ -1,0 +1,57 @@
+@model IEnumerable<LibreriaMVC.Models.Libro>
+
+@{
+    ViewData["Title"] = "Gestión de Libros";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fa-solid fa-book me-3 text-primary"></i>Colección de Libros</h1>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fa-solid fa-plus me-2"></i> Nuevo Libro
+    </a>
+</div>
+
+<div class="glass-card">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Stock</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model) {
+                <tr>
+                    <td><strong>@item.Titulo</strong></td>
+                    <td>@item.Autor</td>
+                    <td>
+                        @if(item.Stock > 5) {
+                            <span class="text-success"><i class="fa-solid fa-circle-check me-1"></i> @item.Stock</span>
+                        } else {
+                            <span class="text-warning"><i class="fa-solid fa-circle-exclamation me-1"></i> @item.Stock</span>
+                        }
+                    </td>
+                    <td>@item.Categoria</td>
+                    <td>
+                        <div class="btn-group">
+                            <a asp-action="Edit" asp-route-id="@item.ID_Libro" class="btn btn-sm btn-outline-info me-2">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.ID_Libro" class="btn btn-sm btn-outline-light me-2">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.ID_Libro" class="btn btn-sm btn-outline-danger">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

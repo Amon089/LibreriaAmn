@@ -1,0 +1,51 @@
+@model IEnumerable<LibreriaMVC.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fa-solid fa-users me-3 text-primary"></i>Usuarios</h1>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fa-solid fa-plus me-2"></i> Nuevo Usuario
+    </a>
+</div>
+
+<div class="glass-card">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Dirección</th>
+                    <th>Fecha Registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model) {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
+                    <td>@item.Fecha_Registro.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <div class="btn-group">
+                            <a asp-action="Edit" asp-route-id="@item.ID_Usuario" class="btn btn-sm btn-outline-info me-2">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.ID_Usuario" class="btn btn-sm btn-outline-light me-2">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.ID_Usuario" class="btn btn-sm btn-outline-danger">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

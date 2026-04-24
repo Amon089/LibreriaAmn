@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Libreria AMON</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-kicker">Sistema interno</span>
+                <h2>Libreria AMON</h2>
+                <p>Gestion de usuarios, catalogo y prestamos.</p>
+            </div>
+            <div class="nav-menu">
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-gauge"></i> Dashboard
+                </a>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Usuarios" ? "active" : "")" asp-area="" asp-controller="Usuarios" asp-action="Index">
+                    <i class="fa-solid fa-users"></i> Usuarios
+                </a>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Libros" ? "active" : "")" asp-area="" asp-controller="Libros" asp-action="Index">
+                    <i class="fa-solid fa-book"></i> Libros
+                </a>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Prestamos" ? "active" : "")" asp-area="" asp-controller="Prestamos" asp-action="Index">
+                    <i class="fa-solid fa-hand-holding-hand"></i> Préstamos
+                </a>
+            </div>
+        </nav>
+
+        <main role="main" class="main-content">
+            <div class="animate-fade">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="mb-5">
+    <h1 class="display-4 fw-bold">Bienvenido</h1>
+    <p class="text-muted">Panel de control de la Librería</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="glass-card h-100 border-start border-primary border-4">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6 class="text-muted text-uppercase small">Total Usuarios</h6>
+                    <h2 class="fw-bold">Gestión</h2>
+                </div>
+                <div class="bg-primary bg-opacity-10 p-3 rounded-3">
+                    <i class="fa-solid fa-users fa-2x text-primary"></i>
+                </div>
+            </div>
+            <a asp-controller="Usuarios" asp-action="Index" class="btn btn-link p-0 mt-3 text-primary text-decoration-none">Ver todos <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card h-100 border-start border-info border-4">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6 class="text-muted text-uppercase small">Libros Disponibles</h6>
+                    <h2 class="fw-bold">Biblioteca</h2>
+                </div>
+                <div class="bg-info bg-opacity-10 p-3 rounded-3">
+                    <i class="fa-solid fa-book fa-2x text-info"></i>
+                </div>
+            </div>
+            <a asp-controller="Libros" asp-action="Index" class="btn btn-link p-0 mt-3 text-info text-decoration-none">Explorar colección <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card h-100 border-start border-success border-4">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6 class="text-muted text-uppercase small">Préstamos Activos</h6>
+                    <h2 class="fw-bold">Circulación</h2>
+                </div>
+                <div class="bg-success bg-opacity-10 p-3 rounded-3">
+                    <i class="fa-solid fa-hand-holding-hand fa-2x text-success"></i>
+                </div>
+            </div>
+            <a asp-controller="Prestamos" asp-action="Index" class="btn btn-link p-0 mt-3 text-success text-decoration-none">Administrar préstamos <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</div>
+
